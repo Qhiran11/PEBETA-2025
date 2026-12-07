@@ -1,0 +1,62 @@
+void setup() {
+  SerialUSB.begin(); 
+  Serial2.begin(9600);
+
+  // Inisialisasi PrevGoalPos (20 servo)
+  for (int i = 0; i < 20; i++){
+    PrevGoalPos[i] = step[i];
+  }
+  
+  MotionPagePlay(step, 10000, 0);
+
+  // Dynamixel 2.0 Baudrate -> 0: 9600, 1: 57600, 2: 115200, 3: 1Mbps 
+  Dxl.begin(3); 
+  Dxll.begin(3); 
+  Dxl.setPacketType(DXL_PACKET_TYPE1);
+  for (int i = 0; i < 18; i++)
+  {
+    Dxl.jointMode(id[i]); 
+  }
+  
+  Dxll.setPacketType(DXL_PACKET_TYPE2);
+  for (int i = 18; i < 20; i++)
+  {
+    Dxll.jointMode(id[i]);
+  }
+ 
+  // delay(1000);
+} 
+
+bool combat_mode = false;
+int d = -1;
+unsigned long delStart = 0;
+bool GANTI = false;
+
+void loop () {  
+  unsigned long currentMil = millis();
+
+  if (SerialUSB.available()) {
+    char c = SerialUSB.read();
+    if (c >= '0' && c <= '9') {
+      nilaiInteger = c - '0';
+      // (karakter '5' - karakter '0') -> 5
+      SerialUSB.print("Diterima: ");
+      SerialUSB.println(nilaiInteger);
+    }
+  }
+  
+  if (nilaiInteger == 0) ready11(ready2, 5000);
+  else if (nilaiInteger == 1) ready11(ready1, 5000);
+  else if (nilaiInteger == 5) majuPelan2(1000);
+  else if (nilaiInteger == 7) putarkanan(1000);
+  else if (nilaiInteger == 8) putarkiri(1000);
+
+  while (nilaiInteger == 2){
+    ready11(ready1, 3000);
+    delay(500);
+    sapa_orang(3000);
+    delay(500);
+    ready11(ready1, 5000);
+    nilaiInteger = 1;
+  }
+}
