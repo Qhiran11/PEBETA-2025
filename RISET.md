@@ -1,8 +1,8 @@
 ---
-title: Nama Project Riset Robotika
+title: RISET PEBETA 2025
 category: PEBETA # Pilih: PEBETA | RATARO | NANOPA | SCADA | LAINNYA
-year: "2026"
-authors: Nama Peneliti 1, Nama Peneliti 2
+year: "2025"
+authors: Muh. Qhiran. N
 description: Ringkasan singkat 1-2 kalimat yang akan tampil pada kartu katalog website Robotech Tadulako.
 tags: [ROS2, Computer Vision, STM32, PCB]
 status: published # published | ongoing | archived
